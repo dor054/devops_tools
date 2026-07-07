@@ -53,14 +53,20 @@
                             Command="{Binding BrowseFolderCommand}" />
                 </Grid>
 
-                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
-                    <Button Content="Replace hosts file" Command="{Binding ReplaceHostsCommand}" />
-                    <Button Content="Restore latest backup" Command="{Binding RestoreBackupCommand}" />
-                </StackPanel>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                    <Button Content="Replace hosts file" Command="{Binding ReplaceHostsCommand}" Margin="0,0,8,8" />
+                    <Button Content="Restore latest backup" Command="{Binding RestoreBackupCommand}" Margin="0,0,8,8" />
+                    <Button Content="Delete backup" Command="{Binding DeleteBackupCommand}" Margin="0,0,8,8" />
+                </WrapPanel>
 
                 <ListBox ItemsSource="{Binding Files}"
                          SelectedItem="{Binding SelectedFile}"
-                         DisplayMemberPath="Name" />
+                         DisplayMemberPath="Name">
+                    <!-- Delete key = Delete backup (no-op unless a hosts.bak.* file is selected). -->
+                    <ListBox.InputBindings>
+                        <KeyBinding Key="Delete" Command="{Binding DeleteBackupCommand}" />
+                    </ListBox.InputBindings>
+                </ListBox>
             </DockPanel>
 
             <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center"

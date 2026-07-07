@@ -113,6 +113,22 @@ public sealed class HostsService : IHostsService
         return latest;
     }
 
+    public bool IsBackupFile(string fileName) =>
+        Path.GetFileName(fileName).StartsWith(BackupPrefix, StringComparison.OrdinalIgnoreCase);
+
+    public void DeleteBackup(string filePath)
+    {
+        if (!IsBackupFile(filePath))
+            throw new InvalidOperationException(
+                $"Refusing to delete '{Path.GetFileName(filePath)}': only backup files " +
+                $"('{BackupPrefix}*') can be deleted.");
+
+        if (!File.Exists(filePath))
+            throw new FileNotFoundException("Backup file not found.", filePath);
+
+        File.Delete(filePath);
+    }
+
     private static void TryDelete(string path)
     {
         try

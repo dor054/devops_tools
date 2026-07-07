@@ -21,6 +21,8 @@ functionality and adds safety features the original lacked.
   there is never an instant where `hosts` is missing (the original tool deleted first, risking
   a machine with no hosts file if the copy failed).
 - **Restore latest backup** — one click restores the most recent `hosts.bak.*`.
+- **Delete backup** — removes the selected backup file (enabled only for `hosts.bak.*` files, so
+  the live `hosts` file and other files cannot be deleted by accident).
 - **Admin elevation** — the app manifest requests administrator rights (required to write the
   system hosts file); a warning banner appears if it is somehow running unelevated.
 - **Visible errors** — failures surface as dialogs, never silently swallowed.
