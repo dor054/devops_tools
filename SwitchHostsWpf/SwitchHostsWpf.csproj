@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SwitchHostsWpf</RootNamespace>
+    <AssemblyName>SwitchHostsWpf</AssemblyName>
+
+    <!-- Require admin: writing to C:\Windows\System32\drivers\etc needs elevation. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Self-descriptive swap-arrows icon, used for the .exe file icon. -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- Publish a single self-contained exe. See README.md for the publish command. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <!-- Bundle the icon so it can also be used as the window / taskbar icon. -->
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+</Project>
