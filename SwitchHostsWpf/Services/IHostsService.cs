@@ -38,4 +38,13 @@ public interface IHostsService
     /// </summary>
     /// <returns>The backup path that was restored.</returns>
     string RestoreLatestBackup(string hostsFolder);
+
+    /// <summary>True if the file name looks like a backup this app created (<c>hosts.bak.*</c>).</summary>
+    bool IsBackupFile(string fileName);
+
+    /// <summary>
+    /// Deletes a backup file. Throws <see cref="InvalidOperationException"/> if the path is not a
+    /// backup file, guarding against deleting <c>hosts</c> itself or unrelated files.
+    /// </summary>
+    void DeleteBackup(string filePath);
 }

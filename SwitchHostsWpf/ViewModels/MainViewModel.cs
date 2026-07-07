@@ -33,6 +33,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>File selected in the list; drives the preview and enables Replace.</summary>
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ReplaceHostsCommand))]
+    [NotifyCanExecuteChangedFor(nameof(DeleteBackupCommand))]
     private HostsFileEntry? _selectedFile;
 
     [ObservableProperty]
@@ -136,6 +137,34 @@ public sealed partial class MainViewModel : ObservableObject
         catch (Exception ex)
         {
             _dialogs.Error($"Failed to replace hosts file:\n\n{ex.Message}", "Replace error");
+        }
+    }
+
+    private bool CanDeleteBackup() => SelectedFile is not null && _hosts.IsBackupFile(SelectedFile.Name);
+
+    [RelayCommand(CanExecute = nameof(CanDeleteBackup))]
+    private void DeleteBackup()
+    {
+        HostsFileEntry? file = SelectedFile;
+        if (file is null)
+            return;
+
+        if (!_dialogs.Confirm(
+                $"Delete backup \"{file.Name}\"?\n\nThis cannot be undone.",
+                "Confirm delete"))
+        {
+            return;
+        }
+
+        try
+        {
+            _hosts.DeleteBackup(file.FullPath);
+            StatusMessage = $"Deleted {file.Name}";
+            LoadFiles();
+        }
+        catch (Exception ex)
+        {
+            _dialogs.Error($"Failed to delete backup:\n\n{ex.Message}", "Delete error");
         }
     }
 
