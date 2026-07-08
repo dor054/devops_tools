@@ -24,7 +24,8 @@ public sealed class HostsService : IHostsService
             throw new DirectoryNotFoundException($"Folder not found: {folder}");
 
         return Directory.EnumerateFiles(folder)
-            .Select(path => new HostsFileEntry(Path.GetFileName(path), path))
+            .Select(path => new HostsFileEntry(
+                Path.GetFileName(path), path, File.GetLastWriteTime(path)))
             .OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
