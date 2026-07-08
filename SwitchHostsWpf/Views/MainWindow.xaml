@@ -60,12 +60,26 @@
                 </WrapPanel>
 
                 <ListBox ItemsSource="{Binding Files}"
-                         SelectedItem="{Binding SelectedFile}"
-                         DisplayMemberPath="Name">
+                         SelectedItem="{Binding SelectedFile}">
                     <!-- Delete key = Delete backup (no-op unless a hosts.bak.* file is selected). -->
                     <ListBox.InputBindings>
                         <KeyBinding Key="Delete" Command="{Binding DeleteBackupCommand}" />
                     </ListBox.InputBindings>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Name}"
+                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding LastModifiedDisplay}"
+                                           Foreground="#777" FontSize="11" Margin="10,0,0,0"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
                 </ListBox>
             </DockPanel>
 
